@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BZRP // STUDIO ARCHIVE — Music Sessions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            bg: '#070709',
+                            panel: '#0E0E13',
+                            border: '#1F1F29',
+                            cyan: '#00D8FF',
+                            volt: '#DFFF00',
+                            muted: '#7A7A8C'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070709;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Patrón sutil de espuma acústica piramidal de estudio */
+        .acoustic-foam {
+            background-color: #09090D;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(135deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+                linear-gradient(225deg, rgba(255,255,255,0.02) 25%, transparent 25%);
+            background-size: 24px 24px;
+        }
+
+        /* Rejilla DAW milimetrada */
+        .daw-grid {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Estilo Brutalista de Tarjeta Master Tape */
+        .session-card {
+            background: #0C0C11;
+            border: 1px solid #1E1E28;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .session-card:hover {
+            transform: translateY(-4px);
+            border-color: #00D8FF;
+            box-shadow: 6px 6px 0px #00D8FF;
+        }
+        .session-card.is-playing {
+            border-color: #DFFF00;
+            box-shadow: 6px 6px 0px #DFFF00;
+        }
+
+        /* Botón brutalista con sombra sólida */
+        .btn-brutal {
+            border: 1px solid #FFFFFF;
+            transition: all 0.15s ease;
+        }
+        .btn-brutal:hover {
+            background: #DFFF00;
+            color: #070709;
+            border-color: #DFFF00;
+            box-shadow: 4px 4px 0px #00D8FF;
+            transform: translate(-2px, -2px);
+        }
+        .btn-brutal:active {
+            transform: translate(0px, 0px);
+            box-shadow: 0px 0px 0px transparent;
+        }
+
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #282836;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00D8FF;
+        }
+
+        /* Animación de parpadeo LED REC */
+        @keyframes recBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+        .rec-dot {
+            animation: recBlink 1.4s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-studio-volt selection:text-studio-bg pb-28">
+
+    <!-- ==================== HEADER FLOTANTE BRUTALISTA ==================== -->
+    <header class="sticky top-0 z-40 bg-studio-bg/90 backdrop-blur-md border-b border-studio-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between py-3.5 gap-3">
+                
+                <!-- Identidad Minimalista BZRP -->
+                <div class="flex items-center justify-between">
+                    <a href="#top" class="flex items-center gap-3 group">
+                        <!-- Icono SVG minimalista: Gorra + Gafas icónicas -->
+                        <div class="w-10 h-10 bg-studio-panel border border-studio-border group-hover:border-studio-volt flex items-center justify-center transition-colors">
+                            <svg class="w-7 h-7 text-white group-hover:text-studio-volt transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <!-- Gorra -->
+                                <path d="M14 28C14 17 22 10 32 10C42 10 50 17 50 28H14Z" fill="currentColor" fill-opacity="0.15"/>
+                                <path d="M10 28H56" stroke-linecap="square"/>
+                                <!-- Gafas -->
+                                <rect x="15" y="34" width="14" height="10" fill="currentColor"/>
+                                <rect x="35" y="34" width="14" height="10" fill="currentColor"/>
+                                <path d="M29 37H35"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">BZRP // STUDIO ARCHIVE</span>
+                                <span class="w-2 h-2 rounded-full bg-red-500 rec-dot" title="Master Tape Online"></span>
+                            </div>
+                            <p class="font-mono text-[11px] text-studio-muted uppercase tracking-widest">
+                                RAMOS MEJÍA • MASTER CATALOG [<span id="total-sessions-count" class="text-studio-cyan">16</span> SESSIONS LOADED]
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Botón rápido Gear Setup en móvil -->
+                    <a href="#gear-setup" class="md:hidden font-mono text-xs px-2.5 py-1.5 border border-studio-border text-studio-volt">
+                        GEAR // 01
+                    </a>
+                </div>
+
+                <!-- Buscador en Tiempo Real + Navegación -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="relative flex-1 md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-studio-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Buscar #52, Shakira, Milo J, Trap..." 
+                            class="w-full bg-studio-panel border border-studio-border focus:border-studio-cyan text-sm font-mono text-white pl-9 pr-8 py-2 outline-none transition-colors placeholder:text-studio-muted"
+                        >
+                        <button id="clear-search" onclick="resetFilters()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-studio-muted hover:text-white">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <a href="#gear-setup" class="hidden md:inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider px-3.5 py-2.5 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition-colors">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                        Setup Estudio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO INTERACTIVO: CONSOLA DE ESTUDIO / DAW ==================== -->
+    <section id="top" class="relative border-b border-studio-border daw-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+            
+            <!-- Barra de Telemetría Superior -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-studio-border font-mono text-xs text-studio-muted">
+                <div class="flex items-center gap-4">
+                    <span class="text-studio-volt">● FL STUDIO 21 // PROJECT_MASTER.FLP</span>
+                    <span class="hidden sm:inline">SAMPLE RATE: 48.0 kHz / 24-BIT</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="telemetry-key" class="text-studio-cyan">KEY: F# MINOR</span>
+                    <span id="telemetry-bpm" class="text-white font-bold">128 BPM</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Columna Izquierda: Ficha Técnica de Sesión Activa -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-studio-panel border border-studio-border p-6 sm:p-8 relative overflow-hidden">
+                    <!-- Marca de agua gigante del número -->
+                    <div id="hero-bg-number" class="font-display font-extrabold text-[140px] leading-none text-white/[0.03] absolute -right-4 -bottom-6 select-none pointer-events-none">
+                        #52
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span id="hero-badge" class="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-studio-volt text-studio-bg">
+                                FEATURED MASTER // #52
+                            </span>
+                            <span id="hero-year" class="font-mono text-xs text-studio-muted">2022 • ESPAÑA</span>
+                        </div>
+
+                        <h1 id="hero-artist" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none mb-3">
+                            QUEVEDO
+                        </h1>
+                        <p id="hero-subtitle" class="font-mono text-sm text-studio-cyan mb-6">
+                            BZRP Music Sessions #52 — "Quédate"
+                        </p>
+
+                        <p id="hero-desc" class="text-sm text-gray-300 leading-relaxed mb-6">
+                            El himno global que redefinió la música urbana en español. Una progresión melódica hipnótica sobre un beat house/pop-urbano minimalista producido en el home studio de Ramos Mejía.
+                        </p>
+                    </div>
+
+                    <!-- Grid de Metadatos Técnicos -->
+                    <div class="space-y-4 relative z-10">
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-studio-border py-3 font-mono">
+                            <div>
+                                <span class="block text-[10px] text-studio-muted uppercase">TEMPO</span>
+                                <span id="hero-bpm-val" class="text-sm sm:text-base font-bold text-white">128 BPM</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-studio-muted uppercase">ESCALA</span>
+                                <span id="hero-key-val" class="text-sm sm:text-base font-bold text-studio-cyan">F#m</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-studio-muted uppercase">STREAMS</span>
+                                <span id="hero-views-val" class="text-sm sm:text-base font-bold text-studio-volt">1.8B+</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button onclick="togglePlayCurrent()" id="hero-play-btn" class="flex-1 sm:flex-none px-6 py-3 bg-studio-volt text-studio-bg font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-studio-cyan transition-colors cursor-pointer">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span>REPRODUCIR SYNTH BEAT</span>
+                            </button>
+                            <button onclick="openSessionModal(currentSession.id)" class="px-4 py-3 border border-studio-border hover:border-white font-mono text-xs uppercase tracking-wider text-white transition-colors cursor-pointer">
+                                VER LETRA & DATA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Visualizador DAW en Tiempo Real (Canvas) -->
+                <div class="lg:col-span-7 bg-studio-panel border border-studio-border p-4 sm:p-6 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs uppercase tracking-widest text-white font-bold">MASTER SPECTRUM ANALYZER</span>
+                            <span id="audio-engine-badge" class="font-mono text-[10px] px-2 py-0.5 border border-studio-border text-studio-muted">
+                                STANDBY
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 font-mono text-[11px] text-studio-muted">
+                            <span>MODE:</span>
+                            <button onclick="switchVisualizerMode('bars')" id="vis-btn-bars" class="px-2 py-0.5 bg-studio-cyan text-studio-bg font-bold cursor-pointer">BARS</button>
+                            <button onclick="switchVisualizerMode('wave')" id="vis-btn-wave" class="px-2 py-0.5 border border-studio-border text-gray-300 hover:text-white cursor-pointer">OSC</button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas del Osciloscopio / Espectro -->
+                    <div id="canvas-wrapper" class="relative w-full h-56 sm:h-72 bg-[#050507] border border-studio-border overflow-hidden">
+                        <canvas id="daw-visualizer" class="w-full h-full block"></canvas>
+                        
+                        <!-- Marcadores de frecuencia en el canvas -->
+                        <div class="absolute bottom-2 left-3 right-3 flex justify-between font-mono text-[10px] text-studio-muted pointer-events-none">
+                            <span>20Hz (SUB)</span>
+                            <span>120Hz (KICK)</span>
+                            <span>1kHz (VOCAL)</span>
+                            <span>8kHz (HAT)</span>
+                            <span>20kHz</span>
+                        </div>
+                    </div>
+
+                    <!-- Selector Rápido de Sesiones Icónicas -->
+                    <div class="mt-4 pt-3 border-t border-studio-border flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] text-studio-muted uppercase">LOAD PRESET:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="loadSession(52)" class="font-mono text-xs px-2.5 py-1 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">#52 QUEVEDO</button>
+                            <button onclick="loadSession(53)" class="font-mono text-xs px-2.5 py-1 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">#53 SHAKIRA</button>
+                            <button onclick="loadSession(55)" class="font-mono text-xs px-2.5 py-1 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">#55 PESO PLUMA</button>
+                            <button onclick="loadSession(57)" class="font-mono text-xs px-2.5 py-1 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">#57 MILO J</button>
+                            <button onclick="loadSession(58)" class="font-mono text-xs px-2.5 py-1 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">#58 YOUNG MIKO</button>
+                            <button onclick="loadSession(61)" class="font-mono text-xs px-2.5 py-1 border border-studio-border hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">#61 LUCK RA</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ARCHIVO COMPLETO DE SESSIONS (FILTROS + GRID) ==================== -->
+    <section id="archive" class="py-16 acoustic-foam border-b border-studio-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado y Filtros por Género/Era -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-studio-cyan uppercase tracking-widest block mb-2">// COMPLETE DISCOGRAPHY INDEX</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight">
+                        ARCHIVO DE <span class="text-studio-volt">SESSIONS</span>
+                    </h2>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div class="flex flex-wrap gap-2" id="genre-filters">
+                    <button onclick="filterByGenre('ALL')" data-genre="ALL" class="filter-btn active font-mono text-xs uppercase px-3.5 py-2 bg-studio-volt text-studio-bg font-bold cursor-pointer">
+                        TODAS
+                    </button>
+                    <button onclick="filterByGenre('TRAP / RAP')" data-genre="TRAP / RAP" class="filter-btn font-mono text-xs uppercase px-3.5 py-2 bg-studio-panel border border-studio-border text-gray-300 hover:border-studio-cyan cursor-pointer">
+                        TRAP / RAP
+                    </button>
+                    <button onclick="filterByGenre('URBANO / POP')" data-genre="URBANO / POP" class="filter-btn font-mono text-xs uppercase px-3.5 py-2 bg-studio-panel border border-studio-border text-gray-300 hover:border-studio-cyan cursor-pointer">
+                        URBANO / POP
+                    </button>
+                    <button onclick="filterByGenre('REGIONAL / FOLK')" data-genre="REGIONAL / FOLK" class="filter-btn font-mono text-xs uppercase px-3.5 py-2 bg-studio-panel border border-studio-border text-gray-300 hover:border-studio-cyan cursor-pointer">
+                        REGIONAL / CUMBIA
+                    </button>
+                    <button onclick="filterByGenre('FREESTYLE / OG')" data-genre="FREESTYLE / OG" class="filter-btn font-mono text-xs uppercase px-3.5 py-2 bg-studio-panel border border-studio-border text-gray-300 hover:border-studio-cyan cursor-pointer">
+                        OG / FREESTYLE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Dinámico de Tarjetas Master Tape -->
+            <div id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Se renderiza dinámicamente vía JavaScript -->
+            </div>
+
+            <!-- Estado vacío si no hay resultados -->
+            <div id="empty-state" class="hidden py-16 text-center border border-dashed border-studio-border bg-studio-panel/50">
+                <p class="font-mono text-sm text-studio-muted mb-3">NO SE ENCONTRARON CINTAS MASTER CON ESE CRITERIO.</p>
+                <button onclick="resetFilters()" class="font-mono text-xs uppercase px-4 py-2 bg-studio-cyan text-studio-bg font-bold cursor-pointer">
+                    REINICIAR ARCHIVO
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN: EL ESTUDIO DE RAMOS MEJÍA (GEAR & SETUP) ==================== -->
+    <section id="gear-setup" class="py-16 daw-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-studio-volt uppercase tracking-widest block mb-2">// HARDWARE & SIGNAL CHAIN</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight">
+                    EL ESTUDIO DE <span class="text-studio-cyan">RAMOS MEJÍA</span>
+                </h2>
+                <p class="text-sm text-gray-400 mt-2 max-w-2xl">
+                    Haz clic en cada componente de la cadena de audio para inspeccionar el equipamiento real con el que se grabaron y mezclaron las sesiones más escuchadas del planeta.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lista de Hardware Seleccionable -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3" id="gear-list">
+                    <button onclick="selectGear('mic')" data-gear="mic" class="gear-item active text-left p-5 bg-studio-panel border border-studio-volt transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-studio-volt">01 // INPUT</span>
+                            <i data-lucide="mic" class="w-4 h-4 text-studio-volt"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg uppercase">NEUMANN U87 Ai</h3>
+                        <p class="font-mono text-xs text-studio-muted mt-1">Micrófono de Condensador</p>
+                    </button>
+
+                    <button onclick="selectGear('interface')" data-gear="interface" class="gear-item text-left p-5 bg-studio-panel border border-studio-border hover:border-studio-cyan transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-studio-cyan">02 // PREAMP</span>
+                            <i data-lucide="cpu" class="w-4 h-4 text-studio-cyan"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg uppercase">APOLLO TWIN X</h3>
+                        <p class="font-mono text-xs text-studio-muted mt-1">Interfaz Universal Audio</p>
+                    </button>
+
+                    <button onclick="selectGear('daw')" data-gear="daw" class="gear-item text-left p-5 bg-studio-panel border border-studio-border hover:border-studio-cyan transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-studio-cyan">03 // ENGINE</span>
+                            <i data-lucide="layers" class="w-4 h-4 text-studio-cyan"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg uppercase">FL STUDIO + UAD</h3>
+                        <p class="font-mono text-xs text-studio-muted mt-1">Producción & Mezcla</p>
+                    </button>
+
+                    <button onclick="selectGear('monitors')" data-gear="monitors" class="gear-item text-left p-5 bg-studio-panel border border-studio-border hover:border-studio-cyan transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-studio-cyan">04 // OUTPUT</span>
+                            <i data-lucide="speaker" class="w-4 h-4 text-studio-cyan"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg uppercase">ADAM AUDIO A7X</h3>
+                        <p class="font-mono text-xs text-studio-muted mt-1">Monitores de Campo Cercano</p>
+                    </button>
+                </div>
+
+                <!-- Panel de Especificaciones Técnicas -->
+                <div class="lg:col-span-6 bg-studio-panel border border-studio-border p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-studio-border pb-3 mb-4">
+                            <span id="gear-spec-code" class="font-mono text-xs text-studio-volt">SPEC_SHEET // MIC-U87</span>
+                            <span class="font-mono text-xs text-studio-muted">SIGNAL CHAIN VERIFIED</span>
+                        </div>
+                        <h3 id="gear-spec-title" class="font-display font-extrabold text-2xl sm:text-3xl uppercase mb-3">
+                            NEUMANN U87 Ai STUDIO SET
+                        </h3>
+                        <p id="gear-spec-desc" class="text-sm text-gray-300 leading-relaxed mb-6">
+                            El estándar de oro de la industria discográfica. Utilizado en el 100% de las Music Sessions para capturar la presencia vocal cruda y cristalina de cada artista antes de aplicar compresión analógica.
+                        </p>
+                    </div>
+
+                    <div id="gear-spec-bullets" class="grid grid-cols-2 gap-3 pt-4 border-t border-studio-border font-mono text-xs">
+                        <div class="bg-studio-bg p-3 border border-studio-border">
+                            <span class="text-studio-muted block">PATRÓN POLAR</span>
+                            <span class="text-white font-bold">CARDIOIDE</span>
+                        </div>
+                        <div class="bg-studio-bg p-3 border border-studio-border">
+                            <span class="text-studio-muted block">FILTRO ANTI-POP</span>
+                            <span class="text-studio-cyan font-bold">DOBLE MALLA METÁLICA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL FICHA DE SESIÓN (LETRA & TRIVIA) ==================== -->
+    <div id="session-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="w-full max-w-2xl bg-studio-panel border-2 border-studio-cyan shadow-[8px_8px_0px_#00D8FF] overflow-hidden">
+            <!-- Barra superior -->
+            <div class="flex items-center justify-between px-6 py-4 bg-studio-bg border-b border-studio-border">
+                <span id="modal-session-code" class="font-mono text-xs font-bold text-studio-volt">MASTER TAPE // #52</span>
+                <button onclick="closeSessionModal()" class="text-gray-400 hover:text-white p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-genre" class="font-mono text-[11px] px-2 py-0.5 bg-studio-cyan/15 text-studio-cyan border border-studio-cyan/40">URBANO / POP</span>
+                        <span id="modal-country" class="font-mono text-[11px] text-studio-muted">ESPAÑA • 2022</span>
+                    </div>
+                    <h3 id="modal-artist" class="font-display font-extrabold text-3xl sm:text-4xl uppercase">QUEVEDO</h3>
+                    <p id="modal-track" class="font-mono text-sm text-gray-400 mt-1">BZRP Music Sessions #52</p>
+                </div>
+
+                <!-- Barra Destacada / Lyrics -->
+                <div class="bg-studio-bg border-l-4 border-studio-volt p-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-studio-volt block mb-1">BARRA ICÓNICA // LYRIC</span>
+                    <p id="modal-lyric" class="font-sans italic text-base sm:text-lg text-white">
+                        "Quédate, que las noches sin ti duelen..."
+                    </p>
+                </div>
+
+                <!-- Notas de Producción -->
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-studio-cyan block mb-2">NOTAS DE PRODUCCIÓN & TRIVIA</span>
+                    <p id="modal-trivia" class="text-sm text-gray-300 leading-relaxed">
+                        Grabada durante la visita de Quevedo a Argentina. Bizarrap construyó el drop alrededor de un sintetizador lead estilo eurodance mezclado con bajos 808 limpios.
+                    </p>
+                </div>
+
+                <!-- Datos Técnicos + Botón Cargar en DAW -->
+                <div class="pt-4 border-t border-studio-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 font-mono text-xs">
+                        <span>BPM: <strong id="modal-bpm" class="text-white">128</strong></span>
+                        <span>KEY: <strong id="modal-key" class="text-studio-cyan">F#m</strong></span>
+                        <span>VIEWS: <strong id="modal-views" class="text-studio-volt">1.8B</strong></span>
+                    </div>
+                    <button id="modal-load-btn" class="w-full sm:w-auto px-5 py-2.5 bg-studio-volt text-studio-bg font-mono font-bold text-xs uppercase tracking-wider hover:bg-studio-cyan transition cursor-pointer">
+                        CARGAR EN CONSOLA DAW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY BOTTOM DAW PLAYER (CON WEB AUDIO SYNTH) ==================== -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-[#09090D]/95 backdrop-blur-lg border-t-2 border-studio-border">
+        <!-- Barra de Progreso Interactiva Superior -->
+        <div id="daw-progress-container" class="w-full h-1.5 bg-studio-border cursor-pointer group relative">
+            <div id="daw-progress-fill" class="h-full bg-gradient-to-r from-studio-cyan to-studio-volt w-0 transition-all duration-150"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+            
+            <!-- Info de Pista Cargada -->
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial sm:w-64">
+                <div id="player-disc" class="w-10 h-10 bg-studio-panel border border-studio-volt flex items-center justify-center font-mono font-bold text-xs text-studio-volt shrink-0">
+                    #52
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <p id="player-title" class="font-display font-bold text-sm uppercase truncate text-white">QUEVEDO</p>
+                        <span id="player-bpm-badge" class="font-mono text-[10px] px-1.5 bg-studio-border text-studio-cyan">128 BPM</span>
+                    </div>
+                    <p id="player-status" class="font-mono text-[11px] text-studio-muted truncate">READY // CLICK PLAY FOR SYNTH BEAT</p>
+                </div>
+            </div>
+
+            <!-- Controles Centrales de Transporte DAW -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button onclick="prevSession()" aria-label="Anterior" class="p-2 text-gray-400 hover:text-white transition cursor-pointer">
+                    <i data-lucide="skip-back" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="togglePlayCurrent()" id="daw-play-btn" aria-label="Play / Pause" class="w-10 h-10 bg-studio-volt hover:bg-studio-cyan text-studio-bg flex items-center justify-center transition-colors cursor-pointer">
+                    <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                </button>
+
+                <button onclick="nextSession()" aria-label="Siguiente" class="p-2 text-gray-400 hover:text-white transition cursor-pointer">
+                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Controles de Estudio (Velocidad / Slowed+Reverb & Mute) -->
+            <div class="hidden md:flex items-center gap-3">
+                <div class="flex items-center border border-studio-border font-mono text-[11px]">
+                    <button onclick="setPlaybackRate(0.82)" id="rate-slow" class="px-2.5 py-1 text-gray-400 hover:text-white transition cursor-pointer" title="Slowed Mode">SLOWED</button>
+                    <button onclick="setPlaybackRate(1.0)" id="rate-normal" class="px-2.5 py-1 bg-studio-cyan text-studio-bg font-bold cursor-pointer">1.0X</button>
+                    <button onclick="setPlaybackRate(1.2)" id="rate-fast" class="px-2.5 py-1 text-gray-400 hover:text-white transition cursor-pointer">1.2X</button>
+                </div>
+
+                <button onclick="toggleMute()" id="mute-btn" aria-label="Silenciar" class="p-2 border border-studio-border text-gray-300 hover:border-studio-volt hover:text-studio-volt transition cursor-pointer">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA DE APLICACIÓN & WEB AUDIO SYNTH ENGINE ==================== -->
+    <script>
+        // 1. CATÁLOGO DE BZRP MUSIC SESSIONS
+        const sessionsCatalog = [
+            {
+                id: 61,
+                number: "#61",
+                artist: "LUCK RA",
+                country: "ARGENTINA",
+                year: "2024",
+                genre: "REGIONAL / FOLK",
+                bpm: 138,
+                key: "C Minor",
+                views: "240M+",
+                rootFreq: 130.81, // C3
+                subtitle: "BZRP Music Sessions #61 — Cuarteto Cordobés",
+                desc: "Fusión explosiva entre el cuarteto tradicional de Córdoba y la producción electrónica moderna de Bizarrap. Ritmo frenético a 138 BPM con vientos y percusión festiva.",
+                lyric: "\"No me hago el duro, no, pero me cuesta olvidarte...\"",
+                trivia: "Primera sesión en incorporar de lleno la rítmica del cuarteto argentino con sintetizadores modernos."
+            },
+            {
+                id: 58,
+                number: "#58",
+                artist: "YOUNG MIKO",
+                country: "PUERTO RICO",
+                year: "2024",
+                genre: "TRAP / RAP",
+                bpm: 118,
+                key: "G Minor",
+                views: "310M+",
+                rootFreq: 98.00, // G2
+                subtitle: "BZRP Music Sessions #58 — Trap & Bounce",
+                desc: "Flow magnético y baterías minimalistas con bajos profundos. Young Miko desliza barras afiladas sobre un beat oscuro con cambios de ritmo quirúrgicos.",
+                lyric: "\"Baby, yo no tengo prisa, pero tú me tienes mal...\"",
+                trivia: "Destaca por el cambio de tempo en la segunda mitad del tema, sello característico de Bizarrap."
+            },
+            {
+                id: 57,
+                number: "#57",
+                artist: "MILO J",
+                country: "ARGENTINA",
+                year: "2023",
+                genre: "TRAP / RAP",
+                bpm: 94,
+                key: "D Minor",
+                views: "390M+",
+                rootFreq: 146.83, // D3
+                subtitle: "BZRP Music Sessions #57 — 'en dormir sin Madrid'",
+                desc: "Una obra conceptual que trascendió el formato single para convertirse en un EP completo. Introspectiva, cruda y con arreglos orquestales y boom-bap.",
+                lyric: "\"Tengo en la mente un par de cosas que no puedo contar...\"",
+                trivia: "Con 16 años, Milo J se convirtió en el artista más joven en grabar una BZRP Music Session."
+            },
+            {
+                id: 55,
+                number: "#55",
+                artist: "PESO PLUMA",
+                country: "MÉXICO",
+                year: "2023",
+                genre: "REGIONAL / FOLK",
+                bpm: 124,
+                key: "A Minor",
+                views: "480M+",
+                rootFreq: 110.00, // A2
+                subtitle: "BZRP Music Sessions #55 — Corridos Tumbados",
+                desc: "El encuentro histórico entre los corridos tumbados mexicanos y el estudio de Ramos Mejía. Guitarras docerolas, tololoche y bajos 808 en perfecta armonía.",
+                lyric: "\"Sigo aquí, sigo firme en lo mío...\"",
+                trivia: "Bizarrap grabó instrumentos acústicos reales en vivo para fusionarlos con su diseño sonoro."
+            },
+            {
+                id: 53,
+                number: "#53",
+                artist: "SHAKIRA",
+                country: "COLOMBIA",
+                year: "2023",
+                genre: "URBANO / POP",
+                bpm: 122,
+                key: "D Minor",
+                views: "950M+",
+                rootFreq: 146.83, // D3
+                subtitle: "BZRP Music Sessions #53 — Synth-Pop & Electro",
+                desc: "Récord Guinness mundial en plataformas digitales. Una producción inspirada en el synth-pop de los años 80 con una letra que paralizó la cultura pop global.",
+                lyric: "\"Una loba como yo no está pa' tipos como tú...\"",
+                trivia: "Rompió 14 Récords Guinness en su primera semana de lanzamiento."
+            },
+            {
+                id: 52,
+                number: "#52",
+                artist: "QUEVEDO",
+                country: "ESPAÑA",
+                year: "2022",
+                genre: "URBANO / POP",
+                bpm: 128,
+                key: "F# Minor",
+                views: "1.8B+",
+                rootFreq: 92.50, // F#2
+                subtitle: "BZRP Music Sessions #52 — 'Quédate'",
+                desc: "El himno global que redefinió la música urbana en español. Una progresión melódica hipnótica sobre un beat house/pop-urbano minimalista producido en Ramos Mejía.",
+                lyric: "\"Quédate, que las noches sin ti duelen...\"",
+                trivia: "Alcanzó el puesto #1 Global en Spotify, siendo la primera canción en español de un artista español en lograrlo."
+            },
+            {
+                id: 51,
+                number: "#51",
+                artist: "VILLANO ANTILLANO",
+                country: "PUERTO RICO",
+                year: "2022",
+                genre: "TRAP / RAP",
+                bpm: 126,
+                key: "E Minor",
+                views: "340M+",
+                rootFreq: 82.41, // E2
+                subtitle: "BZRP Music Sessions #51 — House / Vogue Rap",
+                desc: "Elegancia club y lírica incendiaria. Un beat con pulso house underground y sintetizadores ácidos que resaltan la actitud arrolladora de Villana.",
+                lyric: "\"Yo tengo el toque, el que te deja en shock...\"",
+                trivia: "Fue una de las sesiones más aclamadas por la crítica especializada en música electrónica y urbana."
+            },
+            {
+                id: 49,
+                number: "#49",
+                artist: "RESIDENTE",
+                country: "PUERTO RICO",
+                year: "2022",
+                genre: "FREESTYLE / OG",
+                bpm: 90,
+                key: "C Minor",
+                views: "230M+",
+                rootFreq: 130.81, // C3
+                subtitle: "BZRP Music Sessions #49 — 8 Minutos de Rap Crudo",
+                desc: "Dividida en tres actos cinematográficos, esta sesión de más de ocho minutos demostró la capacidad de Bizarrap para construir atmósferas tensas y cinematográficas.",
+                lyric: "\"Esto lo hago pa' divertirme...\"",
+                trivia: "Es la BZRP Music Session de mayor duración publicada hasta la fecha."
+            },
+            {
+                id: 48,
+                number: "#48",
+                artist: "TIAGO PZK",
+                country: "ARGENTINA",
+                year: "2021",
+                genre: "URBANO / POP",
+                bpm: 110,
+                key: "B Minor",
+                views: "320M+",
+                rootFreq: 123.47, // B2
+                subtitle: "BZRP Music Sessions #48 — 'Bomba'",
+                desc: "Reggaetón oscuro con tintes futuristas y cambios de flujo vocal constantes.",
+                lyric: "\"Entramos al estudio y lo prendimos fuego...\"",
+                trivia: "Consolidó la camada argentina del movimiento urbano a nivel internacional."
+            },
+            {
+                id: 41,
+                number: "#41",
+                artist: "NICKI NICOLE",
+                country: "ARGENTINA",
+                year: "2019",
+                genre: "TRAP / RAP",
+                bpm: 96,
+                key: "A Minor",
+                views: "260M+",
+                rootFreq: 110.00, // A2
+                subtitle: "BZRP Music Sessions #13 — El Punto de Inflexión",
+                desc: "Aunque catalogada históricamente como la #13, marcó el antes y el después en la viralidad internacional del formato de estudio.",
+                lyric: "\"Cuando me ven llegar saben que no hay rival...\"",
+                trivia: "Fue la primera sesión en ingresar al Top 50 Global."
+            },
+            {
+                id: 38,
+                number: "#38",
+                artist: "L-GANTE",
+                country: "ARGENTINA",
+                year: "2021",
+                genre: "REGIONAL / FOLK",
+                bpm: 100,
+                key: "G Minor",
+                views: "410M+",
+                rootFreq: 98.00, // G2
+                subtitle: "BZRP Music Sessions #38 — Cumbia 420",
+                desc: "El sonido del barrio llevado al máximo nivel de producción. Rkt y cumbia villera con bajos subgraves demoledores.",
+                lyric: "\"Cumbia 420 pa' los negros...\"",
+                trivia: "Se convirtió en un fenómeno cultural masivo en todo el Cono Sur."
+            },
+            {
+                id: 36,
+                number: "#36",
+                artist: "NATHY PELUSO",
+                country: "ARGENTINA",
+                year: "2020",
+                genre: "TRAP / RAP",
+                bpm: 92,
+                key: "F Minor",
+                views: "430M+",
+                rootFreq: 87.31, // F2
+                subtitle: "BZRP Music Sessions #36 — 'Nasty Girl'",
+                desc: "Hip-hop noventoso con actitud teatral y un groove pesado que se volvió viral instantáneamente.",
+                lyric: "\"I'm a nasty girl, fantastic...\"",
+                trivia: "El icónico gorro azul de peluche usado en esta sesión se volvió parte de la iconografía del canal."
+            }
+        ];
+
+        // 2. DATOS DEL EQUIPAMIENTO DE ESTUDIO
+        const gearSpecs = {
+            mic: {
+                code: "SPEC_SHEET // MIC-U87",
+                title: "NEUMANN U87 Ai STUDIO SET",
+                desc: "El estándar de oro de la industria discográfica. Utilizado en el 100% de las Music Sessions para capturar la presencia vocal cruda y cristalina de cada artista antes de aplicar compresión analógica.",
+                bullets: [
+                    { label: "PATRÓN POLAR", val: "CARDIOIDE" },
+                    { label: "FILTRO ANTI-POP", val: "DOBLE MALLA METÁLICA" }
+                ]
+            },
+            interface: {
+                code: "SPEC_SHEET // UAD-APOLLO",
+                title: "UNIVERSAL AUDIO APOLLO TWIN X",
+                desc: "Conversión AD/DA de élite con procesamiento DSP en tiempo real. Permite grabar voces con emulaciones de preamplificadores Neve 1073 y compresores Tube-Tech CL 1B con latencia cercana a cero.",
+                bullets: [
+                    { label: "CONVERSIÓN", val: "24-BIT / 192 KHZ" },
+                    { label: "UNISON PREAMP", val: "NEVE 1073 / API" }
+                ]
+            },
+            daw: {
+                code: "SPEC_SHEET // DAW-FL21",
+                title: "FL STUDIO + PLUGINS UAD & FABFILTER",
+                desc: "El corazón creativo de Bizarrap desde sus inicios. Reconocido mundialmente por su velocidad en el secuenciador de baterías (Step Sequencer) y automatizaciones quirúrgicas.",
+                bullets: [
+                    { label: "SINTETIZADORES", val: "SERUM / OMNISPHERE / DIVA" },
+                    { label: "MASTERING CHAIN", val: "FABFILTER PRO-L2 / OZONE" }
+                ]
+            },
+            monitors: {
+                code: "SPEC_SHEET // MON-A7X",
+                title: "ADAM AUDIO A7X + SUB10 MK2",
+                desc: "Monitores activos con tweeter de cinta X-ART que entregan una respuesta de agudos sin fatiga auditiva y una traslación exacta de los subgraves 808.",
+                bullets: [
+                    { label: "RESPUESTA FREQ", val: "42 HZ – 50 KHZ" },
+                    { label: "ACÚSTICA SALA", val: "TRAMPAS DE GRAVES CUSTOM" }
+                ]
+            }
+        };
+
+        // 3. ESTADO GLOBAL DE LA APLICACIÓN
+        let currentSession = sessionsCatalog.find(s => s.id === 52);
+        let activeGenre = 'ALL';
+        let searchQuery = '';
+        let isPlaying = false;
+        let isMuted = false;
+        let playbackRate = 1.0;
+        let progressPercent = 0;
+        let visualizerMode = 'bars';
+
+        // 4. MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API)
+        // Genera un beat electrónico/trap minimalista sincronizado al BPM y escala de cada sesión
+        let audioCtx = null;
+        let stepInterval = null;
+        let currentStep = 0;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSynthStep(step) {
+            if (!audioCtx || isMuted || !isPlaying) return;
+            const now = audioCtx.currentTime;
+            const root = currentSession.rootFreq * playbackRate;
+
+            // KICK en tiempos 0, 6, 8, 14 (patrón urbano/trap)
+            if (step % 4 === 0 || step === 6 || step === 14) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(135, now);
+                osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+
+                gain.gain.setValueAtTime(0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+
+            // SNARE / CLAP en tiempos 4 y 12
+            if (step === 4 || step === 12) {
+                const bufferSize = audioCtx.sampleRate * 0.12;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(now);
+            }
+
+            // HI-HAT cada 2 pasos
+            if (step % 2 === 0) {
+                const bufferSize = audioCtx.sampleRate * 0.04;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const hat = audioCtx.createBufferSource();
+                hat.buffer = buffer;
+
+                const hp = audioCtx.createBiquadFilter();
+                hp.type = 'highpass';
+                hp.frequency.value = 7500;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(step % 4 === 2 ? 0.12 : 0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+                hat.connect(hp);
+                hp.connect(gain);
+                gain.connect(audioCtx.destination);
+                hat.start(now);
+            }
+
+            // LEAD SYNTH MELÓDICO estilo BZRP
+            const scaleOffsets = [1, 1.189, 1.334, 1.498, 1.781]; // Pentatónica menor
+            if (step === 0 || step === 3 || step === 6 || step === 10 || step === 13) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                const noteMult = scaleOffsets[(step + currentSession.id) % scaleOffsets.length];
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(root * 2 * noteMult, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, now);
+                filter.frequency.exponentialRampToValueAtTime(320, now + 0.22);
+
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.24);
+            }
+        }
+
+        function startSequencer() {
+            stopSequencer();
+            initAudioContext();
+            const effectiveBpm = currentSession.bpm * playbackRate;
+            const sixteenthMs = (60 / effectiveBpm / 4) * 1000;
+
+            stepInterval = setInterval(() => {
+                playSynthStep(currentStep);
+                currentStep = (currentStep + 1) % 16;
+                progressPercent = (progressPercent + 0.6) % 100;
+                document.getElementById('daw-progress-fill').style.width = `${progressPercent}%`;
+            }, sixteenthMs);
+        }
+
+        function stopSequencer() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+                stepInterval = null;
+            }
+        }
+
+        // 5. VISUALIZADOR DE ONDAS EN CANVAS (60 FPS)
+        const canvas = document.getElementById('daw-visualizer');
+        const ctx = canvas.getContext('2d');
+        let barHeights = new Array(48).fill(6);
+        let phase = 0;
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            canvas.width = wrapper.clientWidth;
+            canvas.height = wrapper.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function renderVisualizer() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Línea central de referencia
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, h / 2);
+            ctx.lineTo(w, h / 2);
+            ctx.stroke();
+
+            phase += isPlaying ? 0.08 * playbackRate : 0.015;
+
+            if (visualizerMode === 'bars') {
+                const count = barHeights.length;
+                const gap = 4;
+                const barW = (w - gap * (count + 1)) / count;
+
+                for (let i = 0; i < count; i++) {
+                    let target;
+                    if (isPlaying) {
+                        const wave = Math.sin(phase + i * 0.35) * 0.5 + 0.5;
+                        const beatKick = (currentStep % 4 === 0 && i < 10) ? 0.85 : 0.2;
+                        target = Math.max(10, (wave * 0.65 + beatKick * 0.5 + Math.random() * 0.25) * (h * 0.72));
+                    } else {
+                        target = 8 + Math.sin(phase + i * 0.25) * 4;
+                    }
+
+                    barHeights[i] += (target - barHeights[i]) * 0.22;
+                    const bh = barHeights[i];
+                    const x = gap + i * (barW + gap);
+                    const y = (h - bh) / 2;
+
+                    // Gradiente de color cian a amarillo neón según altura
+                    ctx.fillStyle = bh > h * 0.45 ? '#DFFF00' : '#00D8FF';
+                    ctx.fillRect(x, y, barW, bh);
+                }
+            } else {
+                // Modo Osciloscopio
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = isPlaying ? '#DFFF00' : '#00D8FF';
+                ctx.beginPath();
+
+                for (let x = 0; x < w; x += 3) {
+                    const amp = isPlaying ? (h * 0.32) : 8;
+                    const freq = isPlaying ? 0.035 : 0.02;
+                    const y = h / 2 + Math.sin(x * freq + phase * 2) * amp * Math.sin(x / w * Math.PI);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(renderVisualizer);
+        }
+        renderVisualizer();
+
+        function switchVisualizerMode(mode) {
+            visualizerMode = mode;
+            const btnBars = document.getElementById('vis-btn-bars');
+            const btnWave = document.getElementById('vis-btn-wave');
+            if (mode === 'bars') {
+                btnBars.className = 'px-2 py-0.5 bg-studio-cyan text-studio-bg font-bold cursor-pointer';
+                btnWave.className = 'px-2 py-0.5 border border-studio-border text-gray-300 hover:text-white cursor-pointer';
+            } else {
+                btnWave.className = 'px-2 py-0.5 bg-studio-cyan text-studio-bg font-bold cursor-pointer';
+                btnBars.className = 'px-2 py-0.5 border border-studio-border text-gray-300 hover:text-white cursor-pointer';
+            }
+        }
+
+        // 6. FUNCIONES DE CONTROL DEL REPRODUCTOR Y UI
+        function loadSession(id, autoPlay = true) {
+            const session = sessionsCatalog.find(s => s.id === id);
+            if (!session) return;
+            currentSession = session;
+            progressPercent = 0;
+            currentStep = 0;
+
+            // Actualizar Hero
+            document.getElementById('hero-bg-number').textContent = session.number;
+            document.getElementById('hero-badge').textContent = `LOADED MASTER // ${session.number}`;
+            document.getElementById('hero-year').textContent = `${session.year} • ${session.country}`;
+            document.getElementById('hero-artist').textContent = session.artist;
+            document.getElementById('hero-subtitle').textContent = session.subtitle;
+            document.getElementById('hero-desc').textContent = session.desc;
+            document.getElementById('hero-bpm-val').textContent = `${session.bpm} BPM`;
+            document.getElementById('hero-key-val').textContent = session.key;
+            document.getElementById('hero-views-val').textContent = session.views;
+
+            // Actualizar Telemetría
+            document.getElementById('telemetry-key').textContent = `KEY: ${session.key.toUpperCase()}`;
+            document.getElementById('telemetry-bpm').textContent = `${session.bpm} BPM`;
+
+            // Actualizar Bottom DAW Player
+            document.getElementById('player-disc').textContent = session.number;
+            document.getElementById('player-title').textContent = session.artist;
+            document.getElementById('player-bpm-badge').textContent = `${session.bpm} BPM`;
+
+            if (autoPlay) {
+                isPlaying = true;
+                startSequencer();
+            }
+            updatePlaybackUI();
+            renderSessionsGrid();
+        }
+
+        function togglePlayCurrent() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                startSequencer();
+            } else {
+                stopSequencer();
+            }
+            updatePlaybackUI();
+            renderSessionsGrid();
+        }
+
+        function updatePlaybackUI() {
+            const dawBtn = document.getElementById('daw-play-btn');
+            const heroBtn = document.getElementById('hero-play-btn');
+            const statusText = document.getElementById('player-status');
+            const engineBadge = document.getElementById('audio-engine-badge');
+
+            if (isPlaying) {
+                dawBtn.innerHTML = '<i data-lucide="pause" class="w-5 h-5 fill-current"></i>';
+                heroBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4 fill-current"></i><span>PAUSAR SYNTH BEAT</span>';
+                statusText.textContent = `PLAYING SYNTH // ${currentSession.key.toUpperCase()} (${playbackRate}x)`;
+                statusText.classList.add('text-studio-volt');
+                engineBadge.textContent = 'ACTIVE // AUDIO OUT';
+                engineBadge.className = 'font-mono text-[10px] px-2 py-0.5 bg-studio-volt text-studio-bg font-bold';
+            } else {
+                dawBtn.innerHTML = '<i data-lucide="play" class="w-5 h-5 fill-current"></i>';
+                heroBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>REPRODUCIR SYNTH BEAT</span>';
+                statusText.textContent = 'PAUSED // STANDBY';
+                statusText.classList.remove('text-studio-volt');
+                engineBadge.textContent = 'STANDBY';
+                engineBadge.className = 'font-mono text-[10px] px-2 py-0.5 border border-studio-border text-studio-muted';
+            }
+            lucide.createIcons();
+        }
+
+        function setPlaybackRate(rate) {
+            playbackRate = rate;
+            ['rate-slow', 'rate-normal', 'rate-fast'].forEach(id => {
+                document.getElementById(id).className = 'px-2.5 py-1 text-gray-400 hover:text-white transition cursor-pointer';
+            });
+            const activeId = rate < 1 ? 'rate-slow' : (rate > 1 ? 'rate-fast' : 'rate-normal');
+            document.getElementById(activeId).className = 'px-2.5 py-1 bg-studio-cyan text-studio-bg font-bold cursor-pointer';
+
+            if (isPlaying) startSequencer();
+            updatePlaybackUI();
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('mute-btn');
+            btn.innerHTML = isMuted
+                ? '<i data-lucide="volume-x" class="w-4 h-4 text-red-400"></i>'
+                : '<i data-lucide="volume-2" class="w-4 h-4"></i>';
+            lucide.createIcons();
+        }
+
+        function nextSession() {
+            const idx = sessionsCatalog.findIndex(s => s.id === currentSession.id);
+            const next = sessionsCatalog[(idx + 1) % sessionsCatalog.length];
+            loadSession(next.id, isPlaying);
+        }
+
+        function prevSession() {
+            const idx = sessionsCatalog.findIndex(s => s.id === currentSession.id);
+            const prev = sessionsCatalog[(idx - 1 + sessionsCatalog.length) % sessionsCatalog.length];
+            loadSession(prev.id, isPlaying);
+        }
+
+        // 7. RENDERIZADO DEL GRID Y FILTROS
+        function renderSessionsGrid() {
+            const grid = document.getElementById('sessions-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = sessionsCatalog.filter(s => {
+                const matchesGenre = activeGenre === 'ALL' || s.genre === activeGenre;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesQuery = !q || 
+                    s.artist.toLowerCase().includes(q) || 
+                    s.number.toLowerCase().includes(q) || 
+                    String(s.id).includes(q) ||
+                    s.country.toLowerCase().includes(q);
+                return matchesGenre && matchesQuery;
+            });
+
+            document.getElementById('total-sessions-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(session => {
+                const activeCard = currentSession.id === session.id && isPlaying;
+                return `
+                <article class="session-card ${activeCard ? 'is-playing' : ''} p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-studio-border pb-3 mb-4">
+                            <span class="font-mono text-xl font-extrabold ${activeCard ? 'text-studio-volt' : 'text-studio-cyan'}">
+                                ${session.number}
+                            </span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 border border-studio-border text-studio-muted">
+                                ${session.bpm} BPM
+                            </span>
+                        </div>
+
+                        <div class="mb-4">
+                            <span class="font-mono text-[10px] text-studio-muted uppercase block">${session.country} • ${session.year}</span>
+                            <h3 class="font-display font-extrabold text-2xl uppercase tracking-tight text-white mt-0.5">
+                                ${session.artist}
+                            </h3>
+                            <span class="inline-block font-mono text-[10px] text-studio-volt mt-1">
+                                [${session.genre}]
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-studio-border flex items-center justify-between gap-2">
+                        <button onclick="loadSession(${session.id}, true)" class="flex-1 py-2 px-3 bg-white text-studio-bg hover:bg-studio-volt font-mono font-bold text-xs uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                            <i data-lucide="${activeCard ? 'volume-2' : 'play'}" class="w-3.5 h-3.5"></i>
+                            <span>${activeCard ? 'SONANDO' : 'LOAD DAW'}</span>
+                        </button>
+                        <button onclick="openSessionModal(${session.id})" aria-label="Ver detalles" class="p-2 border border-studio-border hover:border-studio-cyan text-gray-300 hover:text-studio-cyan transition-colors cursor-pointer">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterByGenre(genre) {
+            activeGenre = genre;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.genre === genre) {
+                    btn.className = 'filter-btn active font-mono text-xs uppercase px-3.5 py-2 bg-studio-volt text-studio-bg font-bold cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn font-mono text-xs uppercase px-3.5 py-2 bg-studio-panel border border-studio-border text-gray-300 hover:border-studio-cyan cursor-pointer';
+                }
+            });
+            renderSessionsGrid();
+        }
+
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderSessionsGrid();
+        });
+
+        function resetFilters() {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            filterByGenre('ALL');
+        }
+
+        // 8. MODAL DE FICHA DE SESIÓN
+        function openSessionModal(id) {
+            const session = sessionsCatalog.find(s => s.id === id);
+            if (!session) return;
+
+            document.getElementById('modal-session-code').textContent = `MASTER TAPE // ${session.number}`;
+            document.getElementById('modal-genre').textContent = session.genre;
+            document.getElementById('modal-country').textContent = `${session.country} • ${session.year}`;
+            document.getElementById('modal-artist').textContent = session.artist;
+            document.getElementById('modal-track').textContent = session.subtitle;
+            document.getElementById('modal-lyric').textContent = session.lyric;
+            document.getElementById('modal-trivia').textContent = session.trivia;
+            document.getElementById('modal-bpm').textContent = session.bpm;
+            document.getElementById('modal-key').textContent = session.key;
+            document.getElementById('modal-views').textContent = session.views;
+
+            document.getElementById('modal-load-btn').onclick = () => {
+                loadSession(session.id, true);
+                closeSessionModal();
+            };
+
+            const modal = document.getElementById('session-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSessionModal() {
+            const modal = document.getElementById('session-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 9. INTERACTIVIDAD DEL SETUP DE ESTUDIO
+        function selectGear(key) {
+            const spec = gearSpecs[key];
+            if (!spec) return;
+
+            document.querySelectorAll('.gear-item').forEach(btn => {
+                if (btn.dataset.gear === key) {
+                    btn.className = 'gear-item active text-left p-5 bg-studio-panel border border-studio-volt transition-all cursor-pointer';
+                } else {
+                    btn.className = 'gear-item text-left p-5 bg-studio-panel border border-studio-border hover:border-studio-cyan transition-all cursor-pointer';
+                }
+            });
+
+            document.getElementById('gear-spec-code').textContent = spec.code;
+            document.getElementById('gear-spec-title').textContent = spec.title;
+            document.getElementById('gear-spec-desc').textContent = spec.desc;
+            document.getElementById('gear-spec-bullets').innerHTML = spec.bullets.map(b => `
+                <div class="bg-studio-bg p-3 border border-studio-border">
+                    <span class="text-studio-muted block">${b.label}</span>
+                    <span class="text-studio-cyan font-bold">${b.val}</span>
+                </div>
+            `).join('');
+        }
+
+        // Cerrar modal con Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSessionModal();
+        });
+
+        // Inicializar vista al cargar
+        renderSessionsGrid();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
