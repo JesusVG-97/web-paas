@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BZRP // WORLD TOUR & LIVE SOUNDLAB (v2.0)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Unbounded, Plus Jakarta Sans & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Unbounded', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        arena: {
+                            bg: '#040508',
+                            card: '#0B0E17',
+                            border: '#1A2236',
+                            electric: '#2563EB',
+                            neon: '#38BDF8',
+                            gold: '#FACC15'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040508;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Resplandor radial tipo escenario de estadio */
+        .stage-spotlight {
+            background: radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.25) 0%, rgba(56, 189, 248, 0.08) 35%, rgba(4, 5, 8, 1) 75%);
+        }
+
+        /* Glassmorphism de alto contraste */
+        .arena-glass {
+            background: rgba(11, 14, 23, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        /* Botón pad DJ táctil */
+        .dj-pad {
+            background: linear-gradient(180deg, #13192B 0%, #090C15 100%);
+            border: 1px solid #24304D;
+            box-shadow: 0 6px 0 #05070C;
+            transition: all 0.12s ease;
+        }
+        .dj-pad:hover {
+            border-color: #38BDF8;
+        }
+        .dj-pad:active, .dj-pad.active-pad {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #05070C, 0 0 20px rgba(56, 189, 248, 0.5);
+            border-color: #FACC15;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #040508; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-arena-neon selection:text-black">
+
+    <!-- ==================== NAVBAR MINIMALISTA DE GIRA MUNDIAL ==================== -->
+    <header class="sticky top-0 z-40 arena-glass border-b border-arena-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#stage" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-arena-electric to-arena-neon flex items-center justify-center font-display font-black text-sm text-black shadow-[0_0_20px_rgba(56,189,248,0.5)]">
+                    BZ
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none">BIZARRAP</span>
+                    <span class="font-mono text-[10px] text-arena-neon uppercase tracking-[0.25em]">LIVE ARENA & SOUNDLAB v2</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-wider text-slate-300">
+                <a href="#stage" class="hover:text-arena-neon transition">Escenario 360°</a>
+                <a href="#soundlab" class="hover:text-arena-gold transition">DJ SoundLab</a>
+                <a href="#milestones" class="hover:text-arena-neon transition">Récords & Tour</a>
+                <a href="#vault" class="hover:text-white transition">Top Sessions</a>
+            </nav>
+
+            <button onclick="triggerLiveShow()" id="show-toggle-btn" class="px-4 py-2.5 rounded-full bg-arena-neon hover:bg-white text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition cursor-pointer shadow-[0_0_25px_rgba(56,189,248,0.4)]">
+                <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                <span id="show-btn-text">ENCENDER SHOW</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO ESCENARIO 360° CON VISUALIZADOR RADIAL ==================== -->
+    <section id="stage" class="relative py-14 sm:py-20 stage-spotlight border-b border-arena-border overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Columna Izquierda: Manifiesto y Estadísticas Globales -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-arena-electric/15 border border-arena-neon/30 font-mono text-xs text-arena-neon">
+                        <span class="w-2 h-2 rounded-full bg-arena-gold animate-ping"></span>
+                        DE RAMOS MEJÍA PARA EL MUNDO • 15B+ STREAMS
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-6xl xl:text-7xl uppercase tracking-tight leading-[0.95]">
+                        EL SONIDO QUE <span class="text-transparent bg-clip-text bg-gradient-to-r from-arena-neon via-white to-arena-gold">DOMINA</span> EL PLANETA
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Una experiencia interactiva diseñada como una cabina de estadio en vivo. Controla el sintetizador en tiempo real, dispara efectos de cabina y explora los hitos globales de Bizarrap.
+                    </p>
+
+                    <!-- Métricas de Impacto -->
+                    <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg mx-auto lg:mx-0">
+                        <div class="arena-glass rounded-2xl p-4">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl text-white block">#1</span>
+                            <span class="font-mono text-[10px] text-arena-neon uppercase">GLOBAL SPOTIFY</span>
+                        </div>
+                        <div class="arena-glass rounded-2xl p-4">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl text-arena-gold block">14</span>
+                            <span class="font-mono text-[10px] text-slate-400 uppercase">GUINNESS RECORDS</span>
+                        </div>
+                        <div class="arena-glass rounded-2xl p-4">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl text-white block">4x</span>
+                            <span class="font-mono text-[10px] text-arena-neon uppercase">LATIN GRAMMY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Visualizador Circular de Ondas (Canvas) -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div id="radial-container" class="relative w-full max-w-[440px] aspect-square flex items-center justify-center">
+                        <canvas id="radial-visualizer" class="w-full h-full block"></canvas>
+                        
+                        <!-- Núcleo central con las gafas icónicas BZRP -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-arena-card/90 border-2 border-arena-neon/60 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(37,99,235,0.6)]">
+                                <svg class="w-14 h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M14 28C14 17 22 10 32 10C42 10 50 17 50 28H14Z" fill="currentColor" fill-opacity="0.2"/>
+                                    <path d="M10 28H56" stroke-linecap="square"/>
+                                    <rect x="15" y="34" width="14" height="10" fill="currentColor"/>
+                                    <rect x="35" y="34" width="14" height="10" fill="currentColor"/>
+                                    <path d="M29 37H35"/>
+                                </svg>
+                                <span id="radial-bpm-tag" class="font-mono text-[10px] text-arena-gold font-bold mt-1">128 BPM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: DJ SOUNDLAB & LAUNCHPAD INTERACTIVO ==================== -->
+    <section id="soundlab" class="py-16 sm:py-20 bg-arena-card/60 border-b border-arena-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-arena-gold uppercase tracking-widest block mb-1">// MESA DE MEZCLAS EN DIRECTO</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight">
+                        BZRP <span class="text-arena-neon">SOUNDLAB</span>
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-slate-400">TOCA LOS PADS O USA LAS TECLAS [1 - 4] PARA LANZAR EFECTOS Y BASES</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Launchpad de 8 Pads Sintetizados (7 cols) -->
+                <div class="lg:col-span-7 arena-glass rounded-3xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-mono text-xs text-white font-bold uppercase">MPC LIVE PADS // AUDIO ENGINE</span>
+                        <span id="pad-feedback" class="font-mono text-xs text-arena-neon">LISTO PARA DISPARAR</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <button onclick="triggerPad('kick', this)" class="dj-pad rounded-2xl p-4 sm:p-5 text-left cursor-pointer">
+                            <span class="font-mono text-[10px] text-arena-neon block">PAD 01</span>
+                            <span class="font-display font-bold text-sm uppercase text-white mt-2 block">808 SUB</span>
+                            <span class="font-mono text-[10px] text-slate-400">GRAVE PURO</span>
+                        </button>
+
+                        <button onclick="triggerPad('lead', this)" class="dj-pad rounded-2xl p-4 sm:p-5 text-left cursor-pointer">
+                            <span class="font-mono text-[10px] text-arena-gold block">PAD 02</span>
+                            <span class="font-display font-bold text-sm uppercase text-white mt-2 block">LEAD #52</span>
+                            <span class="font-mono text-[10px] text-slate-400">SYNTH HOOK</span>
+                        </button>
+
+                        <button onclick="triggerPad('arp', this)" class="dj-pad rounded-2xl p-4 sm:p-5 text-left cursor-pointer">
+                            <span class="font-mono text-[10px] text-arena-neon block">PAD 03</span>
+                            <span class="font-display font-bold text-sm uppercase text-white mt-2 block">ARP #53</span>
+                            <span class="font-mono text-[10px] text-slate-400">RETRO WAVE</span>
+                        </button>
+
+                        <button onclick="triggerPad('drop', this)" class="dj-pad rounded-2xl p-4 sm:p-5 text-left cursor-pointer">
+                            <span class="font-mono text-[10px] text-red-400 block">PAD 04</span>
+                            <span class="font-display font-bold text-sm uppercase text-white mt-2 block">LASER FX</span>
+                            <span class="font-mono text-[10px] text-slate-400">STADIUM DROP</span>
+                        </button>
+
+                        <button onclick="toggleLoopBeat('house')" id="loop-house" class="dj-pad rounded-2xl p-4 sm:p-5 text-left cursor-pointer col-span-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] text-arena-gold">LOOP A // 128 BPM</span>
+                                <i data-lucide="repeat" class="w-3.5 h-3.5 text-arena-gold"></i>
+                            </div>
+                            <span class="font-display font-bold text-base uppercase text-white mt-2 block">BASE CLUB / HOUSE</span>
+                        </button>
+
+                        <button onclick="toggleLoopBeat('trap')" id="loop-trap" class="dj-pad rounded-2xl p-4 sm:p-5 text-left cursor-pointer col-span-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] text-arena-neon">LOOP B // 96 BPM</span>
+                                <i data-lucide="repeat" class="w-3.5 h-3.5 text-arena-neon"></i>
+                            </div>
+                            <span class="font-display font-bold text-base uppercase text-white mt-2 block">BASE TRAP ARGENTO</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Control de Filtro Maestro & Fader (5 cols) -->
+                <div class="lg:col-span-5 arena-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="font-mono text-xs text-arena-neon uppercase block mb-2">MASTER FILTER & ENERGY</span>
+                        <h3 class="font-display font-bold text-2xl uppercase">MODULACIÓN DE CABINA</h3>
+                        <p class="text-xs text-slate-400 mt-1">Ajusta la frecuencia de corte del sintetizador y la intensidad visual del escenario.</p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-2">
+                                <span class="text-slate-300">LOW-PASS FILTER CUTOFF</span>
+                                <span id="cutoff-label" class="text-arena-neon font-bold">2400 Hz</span>
+                            </div>
+                            <input type="range" id="filter-slider" min="250" max="5000" value="2400" class="w-full accent-arena-neon cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-2">
+                                <span class="text-slate-300">TEMPO MASTER (BPM)</span>
+                                <span id="bpm-slider-label" class="text-arena-gold font-bold">128 BPM</span>
+                            </div>
+                            <input type="range" id="bpm-slider" min="85" max="145" value="128" class="w-full accent-arena-gold cursor-pointer">
+                        </div>
+                    </div>
+
+                    <button onclick="stopAllAudio()" class="w-full py-3 rounded-xl border border-red-500/50 hover:bg-red-500/20 font-mono text-xs uppercase tracking-wider text-red-300 transition cursor-pointer">
+                        SILENCIAR CABINA (PANIC STOP)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: TOUR MUNDIAL & CRONOLOGÍA DE HITOS ==================== -->
+    <section id="milestones" class="py-16 sm:py-20 border-b border-arena-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-mono text-xs text-arena-neon uppercase tracking-widest">// DE UN CUARTO EN BUENOS AIRES A LOS FESTIVALES MÁS GRANDES</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight mt-2">
+                    HITOS <span class="text-arena-gold">HISTÓRICOS</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="arena-glass rounded-2xl p-6 border-t-4 border-t-arena-electric">
+                    <span class="font-mono text-xs text-arena-neon">2017 — INICIOS</span>
+                    <h3 class="font-display font-bold text-xl uppercase mt-2">COMBOS LOCOS</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Primeros remixes y ediciones virales de batallas de freestyle del Quinto Escalón desde su habitación en Ramos Mejía.
+                    </p>
+                </div>
+
+                <div class="arena-glass rounded-2xl p-6 border-t-4 border-t-arena-neon">
+                    <span class="font-mono text-xs text-arena-neon">2019 — EXPLOSIÓN</span>
+                    <h3 class="font-display font-bold text-xl uppercase mt-2">NACEN LAS SESSIONS</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Con Bhavi, Paco Amoroso y Nicki Nicole (#13), el formato minimalista de micrófono y cámara fija redefine la industria urbana.
+                    </p>
+                </div>
+
+                <div class="arena-glass rounded-2xl p-6 border-t-4 border-t-arena-gold">
+                    <span class="font-mono text-xs text-arena-gold">2022/23 — #1 GLOBAL</span>
+                    <h3 class="font-display font-bold text-xl uppercase mt-2">QUEVEDO & SHAKIRA</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Las sesiones #52 y #53 rompen récords mundiales en Spotify y YouTube, conquistando 4 premios Latin Grammy y 14 Récords Guinness.
+                    </p>
+                </div>
+
+                <div class="arena-glass rounded-2xl p-6 border-t-4 border-t-white">
+                    <span class="font-mono text-xs text-white">2024/26 — STADIUM ERA</span>
+                    <h3 class="font-display font-bold text-xl uppercase mt-2">COACHELLA & TOUR 360°</h3>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        Shows multitudinarios en Coachella, Hipódromo de Palermo, Ibiza y giras internacionales con puesta visual inmersiva.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 4: TOP SESSIONS VAULT (SELECTOR INTERACTIVO) ==================== -->
+    <section id="vault" class="py-16 sm:py-20 bg-arena-card/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-arena-neon uppercase tracking-widest block mb-1">// SELECCIÓN DE IMPACTO MUNDIAL</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight">
+                        SESSIONS <span class="text-arena-neon">ICÓNICAS</span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="arena-glass rounded-2xl p-6 hover:border-arena-gold transition group">
+                    <div class="flex justify-between items-center font-mono text-xs mb-4">
+                        <span class="px-2.5 py-1 rounded bg-arena-gold/20 text-arena-gold font-bold">SESSION #52</span>
+                        <span class="text-slate-400">1.8B+ STREAMS</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl uppercase">QUEVEDO</h3>
+                    <p class="text-xs text-slate-400 mt-2 mb-5">House / Pop Urbano • 128 BPM • Fa# Menor</p>
+                    <button onclick="loadPresetAndPlay(128, 'house')" class="w-full py-2.5 rounded-xl bg-white/10 group-hover:bg-arena-gold group-hover:text-black font-mono text-xs font-bold uppercase transition cursor-pointer">
+                        CARGAR RITMO EN CABINA
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="arena-glass rounded-2xl p-6 hover:border-arena-neon transition group">
+                    <div class="flex justify-between items-center font-mono text-xs mb-4">
+                        <span class="px-2.5 py-1 rounded bg-arena-neon/20 text-arena-neon font-bold">SESSION #53</span>
+                        <span class="text-slate-400">950M+ STREAMS</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl uppercase">SHAKIRA</h3>
+                    <p class="text-xs text-slate-400 mt-2 mb-5">Synth-Pop / Electro • 122 BPM • Re Menor</p>
+                    <button onclick="loadPresetAndPlay(122, 'house')" class="w-full py-2.5 rounded-xl bg-white/10 group-hover:bg-arena-neon group-hover:text-black font-mono text-xs font-bold uppercase transition cursor-pointer">
+                        CARGAR RITMO EN CABINA
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="arena-glass rounded-2xl p-6 hover:border-arena-electric transition group">
+                    <div class="flex justify-between items-center font-mono text-xs mb-4">
+                        <span class="px-2.5 py-1 rounded bg-arena-electric/30 text-sky-300 font-bold">SESSION #57</span>
+                        <span class="text-slate-400">390M+ STREAMS</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl uppercase">MILO J</h3>
+                    <p class="text-xs text-slate-400 mt-2 mb-5">Trap / Boom-Bap Conceptual • 94 BPM • Re Menor</p>
+                    <button onclick="loadPresetAndPlay(94, 'trap')" class="w-full py-2.5 rounded-xl bg-white/10 group-hover:bg-arena-electric group-hover:text-white font-mono text-xs font-bold uppercase transition cursor-pointer">
+                        CARGAR RITMO EN CABINA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-arena-border py-10 font-mono text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>BZRP // WORLD TOUR & LIVE SOUNDLAB (VERSION 2.0)</span>
+            <span>RAMOS MEJÍA • BUENOS AIRES • ARGENTINA</span>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT DE VISUALIZADOR RADIAL Y DJ SOUNDLAB ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // 1. MOTOR DE AUDIO WEB AUDIO API PARA EL SOUNDLAB
+        let ctxAudio = null;
+        let activeLoopInterval = null;
+        let currentLoopType = null;
+        let masterBpm = 128;
+        let filterCutoff = 2400;
+        let beatPulse = 0;
+
+        function ensureAudio() {
+            if (!ctxAudio) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                ctxAudio = new AudioCtx();
+            }
+            if (ctxAudio.state === 'suspended') ctxAudio.resume();
+        }
+
+        function triggerPad(type, btnEl) {
+            ensureAudio();
+            beatPulse = 1.0;
+
+            if (btnEl) {
+                btnEl.classList.add('active-pad');
+                setTimeout(() => btnEl.classList.remove('active-pad'), 180);
+            }
+
+            const now = ctxAudio.currentTime;
+            const osc = ctxAudio.createOscillator();
+            const filter = ctxAudio.createBiquadFilter();
+            const gain = ctxAudio.createGain();
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(filterCutoff, now);
+
+            if (type === 'kick') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(36, now + 0.25);
+                gain.gain.setValueAtTime(0.6, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                document.getElementById('pad-feedback').textContent = 'TRIGGER: 808 SUB BASS';
+            } else if (type === 'lead') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(369.99, now); // F#4
+                osc.frequency.setValueAtTime(440.00, now + 0.12); // A4
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                document.getElementById('pad-feedback').textContent = 'TRIGGER: SYNTH LEAD #52';
+            } else if (type === 'arp') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(293.66, now); // D4
+                osc.frequency.setValueAtTime(349.23, now + 0.08); // F4
+                osc.frequency.setValueAtTime(440.00, now + 0.16); // A4
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                document.getElementById('pad-feedback').textContent = 'TRIGGER: RETRO ARP #53';
+            } else if (type === 'drop') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(980, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.45);
+                gain.gain.setValueAtTime(0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                document.getElementById('pad-feedback').textContent = 'TRIGGER: STADIUM LASER DROP';
+            }
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctxAudio.destination);
+            osc.start(now);
+            osc.stop(now + 0.46);
+        }
+
+        function toggleLoopBeat(type) {
+            ensureAudio();
+            if (currentLoopType === type) {
+                stopAllAudio();
+                return;
+            }
+            stopAllAudio();
+            currentLoopType = type;
+
+            document.getElementById('loop-house').classList.toggle('active-pad', type === 'house');
+            document.getElementById('loop-trap').classList.toggle('active-pad', type === 'trap');
+            document.getElementById('show-btn-text').textContent = 'SHOW EN VIVO';
+
+            let step = 0;
+            const stepTime = (60 / masterBpm / 2) * 1000;
+
+            activeLoopInterval = setInterval(() => {
+                if (type === 'house') {
+                    if (step % 2 === 0) triggerPad('kick');
+                    if (step % 4 === 2) triggerPad('lead');
+                } else {
+                    if (step === 0 || step === 3 || step === 6) triggerPad('kick');
+                    if (step === 2 || step === 5) triggerPad('arp');
+                }
+                step = (step + 1) % 8;
+            }, stepTime);
+        }
+
+        function triggerLiveShow() {
+            if (currentLoopType) {
+                stopAllAudio();
+            } else {
+                toggleLoopBeat('house');
+            }
+        }
+
+        function loadPresetAndPlay(bpm, type) {
+            masterBpm = bpm;
+            document.getElementById('bpm-slider').value = bpm;
+            document.getElementById('bpm-slider-label').textContent = `${bpm} BPM`;
+            document.getElementById('radial-bpm-tag').textContent = `${bpm} BPM`;
+            toggleLoopBeat(type);
+        }
+
+        function stopAllAudio() {
+            clearInterval(activeLoopInterval);
+            activeLoopInterval = null;
+            currentLoopType = null;
+            document.getElementById('loop-house').classList.remove('active-pad');
+            document.getElementById('loop-trap').classList.remove('active-pad');
+            document.getElementById('show-btn-text').textContent = 'ENCENDER SHOW';
+            document.getElementById('pad-feedback').textContent = 'CABINA EN PAUSA';
+        }
+
+        // Sliders en tiempo real
+        document.getElementById('filter-slider').addEventListener('input', (e) => {
+            filterCutoff = Number(e.target.value);
+            document.getElementById('cutoff-label').textContent = `${filterCutoff} Hz`;
+        });
+
+        document.getElementById('bpm-slider').addEventListener('input', (e) => {
+            masterBpm = Number(e.target.value);
+            document.getElementById('bpm-slider-label').textContent = `${masterBpm} BPM`;
+            document.getElementById('radial-bpm-tag').textContent = `${masterBpm} BPM`;
+            if (currentLoopType) {
+                const prev = currentLoopType;
+                toggleLoopBeat(prev);
+            }
+        });
+
+        // Atajos de teclado [1-4]
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '1') triggerPad('kick');
+            if (e.key === '2') triggerPad('lead');
+            if (e.key === '3') triggerPad('arp');
+            if (e.key === '4') triggerPad('drop');
+        });
+
+        // 2. VISUALIZADOR RADIAL 360° EN CANVAS
+        const radialCanvas = document.getElementById('radial-visualizer');
+        const rCtx = radialCanvas.getContext('2d');
+        let angleOffset = 0;
+
+        function resizeRadial() {
+            const box = document.getElementById('radial-container');
+            radialCanvas.width = box.clientWidth;
+            radialCanvas.height = box.clientHeight;
+        }
+        window.addEventListener('resize', resizeRadial);
+        resizeRadial();
+
+        function drawRadialSpectrum() {
+            const w = radialCanvas.width;
+            const h = radialCanvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const baseRadius = Math.min(w, h) * 0.25;
+
+            rCtx.clearRect(0, 0, w, h);
+
+            beatPulse *= 0.92;
+            angleOffset += currentLoopType ? 0.025 : 0.006;
+
+            // Anillo exterior sutil
+            rCtx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
+            rCtx.lineWidth = 1;
+            rCtx.beginPath();
+            rCtx.arc(cx, cy, baseRadius + 68, 0, Math.PI * 2);
+            rCtx.stroke();
+
+            const bars = 64;
+            for (let i = 0; i < bars; i++) {
+                const angle = (i / bars) * Math.PI * 2 + angleOffset;
+                const wave = Math.sin(i * 0.4 + angleOffset * 4) * 0.5 + 0.5;
+                const dynamicLen = currentLoopType
+                    ? 16 + wave * 34 + beatPulse * 28
+                    : 8 + wave * 12 + beatPulse * 25;
+
+                const x1 = cx + Math.cos(angle) * baseRadius;
+                const y1 = cy + Math.sin(angle) * baseRadius;
+                const x2 = cx + Math.cos(angle) * (baseRadius + dynamicLen);
+                const y2 = cy + Math.sin(angle) * (baseRadius + dynamicLen);
+
+                rCtx.strokeStyle = i % 8 === 0 ? '#FACC15' : '#38BDF8';
+                rCtx.lineWidth = 3;
+                rCtx.lineCap = 'round';
+                rCtx.beginPath();
+                rCtx.moveTo(x1, y1);
+                rCtx.lineTo(x2, y2);
+                rCtx.stroke();
+            }
+
+            requestAnimationFrame(drawRadialSpectrum);
+        }
+        drawRadialSpectrum();
+    </script>
+</body>
+</html>
